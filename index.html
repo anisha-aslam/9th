@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our 9 Year Journey ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .lock-screen {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(to right, #1a1a1a, #000000);
+        }
+
+        .lock-btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 30px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+        }
+
+        .timeline {
+            display: none;
+            padding: 50px 20px;
+        }
+
+        .memory {
+            margin: 40px 0;
+            font-size: 22px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-message {
+            margin-top: 80px;
+            font-size: 28px;
+            color: #ff4d6d;
+            display: none;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+    <h1>9 Years of Us ❤️</h1>
+    <button class="lock-btn" onclick="unlock()">Unlock Our Journey 🔐</button>
+</div>
+
+<div class="timeline" id="timeline">
+    <h1>Our 9 Year Journey ✨</h1>
+
+    <div class="memory">Year 1 – The first hello that changed everything 💕</div>
+    <div class="memory">Year 2 – Late night talks and endless dreams 🌙</div>
+    <div class="memory">Year 3 – Growing together, learning love 🌹</div>
+    <div class="memory">Year 4 – Standing strong through challenges 💪</div>
+    <div class="memory">Year 5 – Creating memories we’ll never forget 📸</div>
+    <div class="memory">Year 6 – Laughing at the silliest things 😄</div>
+    <div class="memory">Year 7 – Supporting each other’s dreams 🌟</div>
+    <div class="memory">Year 8 – Becoming best friends forever 👫</div>
+    <div class="memory">Year 9 – Still choosing each other every single day ❤️</div>
+
+    <div class="final-message" id="finalMessage">
+        Happy 9th Anniversary, My Love ❤️  
+        Forever isn’t long enough with you.
+    </div>
+</div>
+
+<canvas id="stars"></canvas>
+
+<script>
+function unlock() {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("timeline").style.display = "block";
+
+    let memories = document.querySelectorAll(".memory");
+    memories.forEach((mem, index) => {
+        setTimeout(() => {
+            mem.classList.add("show");
+        }, index * 1500);
+    });
+
+    setTimeout(() => {
+        document.getElementById("finalMessage").style.display = "block";
+    }, 15000);
+}
+
+/* Star Background Animation */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2,
+        alpha: Math.random()
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+</script>
+
+</body>
+</html>
